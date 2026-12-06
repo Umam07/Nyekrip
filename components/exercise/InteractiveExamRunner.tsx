@@ -281,7 +281,7 @@ export function InteractiveExamRunner({
             {(currentExercise?.type === "code_puzzle" || currentExercise?.slots) && (
               <div className="space-y-6">
                 {/* Workspace Kode dengan Slot Puzzle */}
-                <div className="bg-[#1a3300] text-[#fcfaf5] rounded-xl p-5 font-mono text-sm border-2 border-[#1a3300] shadow-inner overflow-x-auto">
+                <div className="bg-[#1e1e1e] text-[#d4d4d4] rounded-xl p-5 font-mono text-sm border-2 border-[#1a3300] shadow-inner overflow-x-auto">
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-xs text-white/60">
                     <span className="flex items-center gap-1.5">
                       <Puzzle className="w-3.5 h-3.5 text-[#ffe95c]" />

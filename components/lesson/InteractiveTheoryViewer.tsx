@@ -14,13 +14,16 @@ import {
   Sparkles,
   ExternalLink,
   Play,
+  Terminal,
 } from "lucide-react";
 import { MarkdownRenderer, renderFormattedText } from "@/components/ui/MarkdownText";
+import { HighlightedCode } from "@/components/ui/CodeSyntax";
 import { InteractiveJavaPlayground } from "./InteractiveJavaPlayground";
 
 interface CodeExampleItem {
   title: string;
   code: string;
+  output?: string;
   explanation: string;
 }
 
@@ -176,9 +179,26 @@ export function InteractiveTheoryViewer({
                 </div>
 
                 {/* Code Block */}
-                <pre className="p-5 sm:p-6 bg-[#1a3300] text-[#fcfaf5] font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed selection:bg-[#ffe95c] selection:text-[#1a3300]">
-                  <code>{ex.code}</code>
+                <pre className="p-5 sm:p-6 bg-[#1e1e1e] text-[#d4d4d4] font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed selection:bg-[#ffe95c] selection:text-[#1a3300]">
+                  <code>
+                    <HighlightedCode code={ex.code} language="java" />
+                  </code>
                 </pre>
+
+                {/* Output / Hasil Eksekusi */}
+                {ex.output && (
+                  <div className="border-t-2 border-[#1a3300] bg-[#181818]">
+                    <div className="flex items-center gap-2 px-5 py-2.5 bg-[#252526] border-b border-white/10">
+                      <Terminal className="w-3.5 h-3.5 text-[#ffe95c]" />
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#fcfaf5]/70">
+                        Output
+                      </span>
+                    </div>
+                    <pre className="px-5 py-4 font-mono text-xs sm:text-sm text-[#d4d4d4] overflow-x-auto leading-relaxed whitespace-pre-wrap">
+                      {ex.output}
+                    </pre>
+                  </div>
+                )}
 
                 {/* Explanation Footer ala W3Schools */}
                 <div className="px-5 py-3.5 bg-[#fcfaf5] border-t-2 border-[#1a3300] text-xs sm:text-sm text-[#1a3300]">

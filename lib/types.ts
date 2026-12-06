@@ -85,6 +85,7 @@ export interface Lesson {
   codeExamples: {
     title: string;
     code: string;
+    output?: string;
     explanation: string;
   }[];
   dragDropExercise?: DragDropExercise;

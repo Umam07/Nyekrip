@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Terminal, Copy, Check, Code2 } from "lucide-react";
+import { HighlightedCode } from "./CodeSyntax";
 
 /**
  * Parses inline formatting tokens:
@@ -80,9 +81,9 @@ export function TerminalCodeBlock({
   };
 
   return (
-    <div className="my-5 border-2 border-[#1a3300] rounded-xl overflow-hidden shadow-[4px_4px_0px_#1a3300] bg-[#0f1d00]">
+    <div className="my-5 border-2 border-[#1a3300] rounded-xl overflow-hidden shadow-[4px_4px_0px_#1a3300] bg-[#1e1e1e]">
       {/* Title bar dengan dot window dan copy button */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#1a3300] border-b-2 border-[#1a3300] text-xs font-mono">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#252526] border-b-2 border-[#1a3300] text-xs font-mono">
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full bg-[#ff5f56] border border-black/30 inline-block" />
           <span className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-black/30 inline-block" />
@@ -109,8 +110,14 @@ export function TerminalCodeBlock({
       </div>
 
       {/* Code / Command Prompt Body */}
-      <pre className="p-4 sm:p-5 font-mono text-xs sm:text-sm text-[#fcfaf5] overflow-x-auto leading-relaxed selection:bg-[#ffe95c] selection:text-[#1a3300]">
-        <code>{code}</code>
+      <pre className="p-4 sm:p-5 font-mono text-xs sm:text-sm text-[#d4d4d4] overflow-x-auto leading-relaxed selection:bg-[#ffe95c] selection:text-[#1a3300]">
+        <code>
+          {isTerminal ? (
+            code
+          ) : (
+            <HighlightedCode code={code} language={lang} />
+          )}
+        </code>
       </pre>
     </div>
   );

@@ -75,9 +75,9 @@ javac 17.0.2
               title: "Verifikasi Versi Java via Terminal",
               code: `// Perintah Terminal:
 $ java -version
-openjdk version "17.0.2" 2022-01-18
+$ javac -version`,
+              output: `openjdk version "17.0.2" 2022-01-18
 
-$ javac -version
 javac 17.0.2`,
               explanation: "Perintah 'java -version' mengecek JVM (runtime), sedangkan 'javac -version' mengecek compiler yang bertugas menerjemahkan kode .java menjadi file .class.",
             },
@@ -193,6 +193,7 @@ Selamat! Kamu baru saja berhasil menjalankan program Java pertamamu di komputer!
         System.out.println("Hello World");
     }
 }`,
+              output: `Hello World`,
               explanation: "Class bernama 'Main' harus disimpan dalam file 'Main.java'. Method 'main' adalah entry point eksekusi, dan 'System.out.println' mencetak teks 'Hello World' ke terminal konsol.",
             },
           ],
@@ -385,6 +386,11 @@ Agar kodemu profesional dan mudah dibaca oleh programmer lain, ikuti aturan stan
         System.out.println("Batas Kelulusan: " + STANDAR_KELULUSAN + " | Kampus: " + NAMA_KAMPUS);
     }
 }`,
+              output: `=== DATA AKADEMIK NYEKRIP ===
+Nama Mahasiswa: Muhammad Syafi'ul Umam (U)
+Tahun Angkatan: 2024 | Daya Tampung: 120 orang
+IPK Kumulatif : 3.95 | Status Aktif: true
+Batas Kelulusan: 3.0 | Kampus: Teknik Informatika Nyekrip`,
               explanation: "Kode ini mendemonstrasikan sintaks deklarasi untuk setiap keluarga tipe data di Java: integer (byte, short, int, long), floating point (float, double), karakter tunggal (char), logika boolean, objek teks String, serta konstanta terkunci dengan keyword final.",
             },
           ],
@@ -779,6 +785,9 @@ Ketika beberapa operator bercampur dalam satu baris ekspresi, Java mengeksekusin
         System.out.println("Status Beasiswa: " + status);
     }
 }`,
+              output: `Total Bayar: Rp125000
+Sisa Stok: 9
+Status Beasiswa: DITERIMA BEASISWA`,
               explanation: "Program ini menggabungkan kalkulasi aritmatika, compound assignment, evaluasi logika &&, dan ternary operator untuk mengambil keputusan.",
             },
           ],
@@ -947,6 +956,7 @@ Ketika beberapa operator bercampur dalam satu baris ekspresi, Java mengeksekusin
         System.out.println("Total genap 1-10: " + total);
     }
 }`,
+              output: `Total genap 1-10: 30`,
               explanation: "Iterasi dari 1 sampai 10 dengan pengecekan sisa bagi (modulus) untuk menyaring bilangan genap.",
             },
           ],
@@ -1106,6 +1116,7 @@ Ketika beberapa operator bercampur dalam satu baris ekspresi, Java mengeksekusin
         System.out.println("Skor tertinggi: " + max);
     }
 }`,
+              output: `Skor tertinggi: 99`,
               explanation: "Menggunakan for-each untuk menelusuri tiap elemen dan membandingkannya.",
             },
           ],
@@ -1202,6 +1213,8 @@ Ketika beberapa operator bercampur dalam satu baris ekspresi, Java mengeksekusin
         System.out.println(tambah(3.5, 2.1));   // panggil versi double
     }
 }`,
+              output: `12
+5.6`,
               explanation: "Compiler Java otomatis memilih versi method berdasarkan tipe argumen yang diberikan.",
             },
           ],
@@ -1300,6 +1313,7 @@ public class Main {
         mhs1.sapa();
     }
 }`,
+              output: `Halo, saya Umam di semester 6`,
               explanation: "mhs1 adalah instance objek konkret dari class Mahasiswa.",
             },
           ],
@@ -1383,6 +1397,7 @@ public class Main {
         this.tahunTerbit = tahunTerbit;
     }
 }`,
+              output: `Tidak ada output — kode ini hanya mendefinisikan class & constructor. Tambahkan method main() lalu buat objek untuk menjalankannya.`,
               explanation: "Keyword this membedakan field objek dari parameter constructor yang bernama sama.",
             },
           ],
@@ -1443,6 +1458,7 @@ public class Main {
         }
     }
 }`,
+              output: `Tidak ada output — kode ini hanya mendefinisikan class & method. Contoh pemakaian: new RekeningBank().setor(50000);`,
               explanation: "Saldo tidak dapat diubah sembarangan tanpa melalui method setor().",
             },
           ],
@@ -1536,6 +1552,7 @@ class Dosen extends Karyawan {
         this.nidn = nidn;
     }
 }`,
+              output: `Tidak ada output — kode ini hanya mendefinisikan class Karyawan & Dosen (relasi pewarisan).`,
               explanation: "super(nama) mengalirkan inisialisasi ke superclass Karyawan.",
             },
           ],
@@ -1597,6 +1614,7 @@ class Kucing extends Hewan {
         System.out.println("Meow meow!");
     }
 }`,
+              output: `Tidak ada output — kode ini hanya mendefinisikan class. Jika dijalankan: new Kucing().bersuara(); → Meow meow!`,
               explanation: "Kucing memberikan perilaku spesifik menggantikan suara generik Hewan.",
             },
           ],
@@ -1681,6 +1699,7 @@ class Lingkaran extends BangunDatar {
     Lingkaran(double r) { this.r = r; }
     @Override double hitungLuas() { return Math.PI * r * r; }
 }`,
+              output: `Tidak ada output — kode ini hanya mendefinisikan class. Contoh: new Lingkaran(7).hitungLuas(); → 153.93804002589985`,
               explanation: "Array BangunDatar[] dapat menampung Lingkaran, Persegi, dan Segitiga secara serentak.",
             },
           ],
@@ -1740,6 +1759,7 @@ class Qris implements MetodePembayaran {
         System.out.println("Bayar QRIS: Rp." + jumlah);
     }
 }`,
+              output: `Tidak ada output — kode ini hanya mendefinisikan interface & class implementasinya. Contoh: new Qris().prosesBayar(25000); → Bayar QRIS: Rp.25000.0`,
               explanation: "Class Qris wajib mengimplementasikan method prosesBayar sesuai kontrak interface.",
             },
           ],
@@ -1801,6 +1821,8 @@ class Qris implements MetodePembayaran {
         }
     }
 }`,
+              output: `Gagal hitung: / by zero
+Proses selesai.`,
               explanation: "ArithmeticException tertangkap oleh blok catch sehingga program tidak crash.",
             },
           ],
@@ -1894,6 +1916,7 @@ public class ContohKoleksi {
         System.out.println("Nilai Umam: " + nilaiMhs.get("Umam"));
     }
 }`,
+              output: `Nilai Umam: 95`,
               explanation: "ArrayList mengelola daftar terurut, sedangkan HashMap mengaitkan nama dengan nilai ujian.",
             },
           ],

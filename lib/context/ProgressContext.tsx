@@ -13,16 +13,18 @@ export interface LevelInfo {
   progressPercent: number;
 }
 
+export const LEVELS = [
+  { level: 1, title: "Java Novice", minXp: 0, nextLevelXp: 100 },
+  { level: 2, title: "Syntax Apprentice", minXp: 100, nextLevelXp: 250 },
+  { level: 3, title: "Logic Craftsman", minXp: 250, nextLevelXp: 450 },
+  { level: 4, title: "OOP Architect", minXp: 450, nextLevelXp: 700 },
+  { level: 5, title: "Polymorphic Wizard", minXp: 700, nextLevelXp: 1000 },
+  { level: 6, title: "Abstraction Master", minXp: 1000, nextLevelXp: 1400 },
+  { level: 7, title: "Java Grandmaster", minXp: 1400, nextLevelXp: 2000 },
+];
+
 export function calculateLevelInfo(totalXp: number): LevelInfo {
-  const levels = [
-    { level: 1, title: "Java Novice", minXp: 0, nextLevelXp: 100 },
-    { level: 2, title: "Syntax Apprentice", minXp: 100, nextLevelXp: 250 },
-    { level: 3, title: "Logic Craftsman", minXp: 250, nextLevelXp: 450 },
-    { level: 4, title: "OOP Architect", minXp: 450, nextLevelXp: 700 },
-    { level: 5, title: "Polymorphic Wizard", minXp: 700, nextLevelXp: 1000 },
-    { level: 6, title: "Abstraction Master", minXp: 1000, nextLevelXp: 1400 },
-    { level: 7, title: "Java Grandmaster", minXp: 1400, nextLevelXp: 2000 },
-  ];
+  const levels = LEVELS;
 
   for (let i = 0; i < levels.length; i++) {
     const current = levels[i];
